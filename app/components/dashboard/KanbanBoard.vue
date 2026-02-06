@@ -1,70 +1,97 @@
 <template>
-  <div class="flex-1 overflow-x-auto overflow-y-hidden bg-white p-6">
-    <div class="flex h-full space-x-6 min-w-max">
-      
-      <!-- Column: New Task -->
-      <div class="w-80 flex flex-col h-full">
-        <div class="flex items-center justify-between mb-4">
-            <div class="flex items-center space-x-2">
-                 <div class="w-2 h-2 rounded-full bg-blue-400"></div>
-                 <h3 class="font-semibold text-gray-900">New task</h3>
-                 <span class="bg-gray-100 text-gray-500 text-xs font-semibold px-2 py-0.5 rounded-full">10</span>
-            </div>
-             <button class="text-gray-400 hover:text-gray-600">
-                <UIcon name="i-heroicons-plus" class="w-4 h-4" />
-             </button>
-        </div>
-        
-        <div class="flex-1 overflow-y-auto custom-scrollbar pr-2 space-y-3 pb-4">
-            <!-- Tasks -->
-            <div v-for="(task, index) in onboardingTasks" :key="index" :class="['p-3 rounded-lg border-l-4 shadow-sm cursor-pointer hover:shadow-md transition-shadow', task.colorClass, task.bgClass]">
-                <div class="flex items-start">
-                    <div :class="['p-1.5 rounded mr-3', task.iconBgClass]">
-                         <UIcon :name="task.icon" :class="['w-4 h-4', task.iconColorClass]" />
+    <div class="flex-1 overflow-x-auto overflow-y-hidden bg-white p-6">
+        <div class="flex h-full space-x-6 min-w-max">
+            <!-- Column: New Task -->
+            <div class="w-80 flex flex-col h-full">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-2 h-2 rounded-full bg-blue-400"></div>
+                        <h3 class="font-semibold text-gray-900">New task</h3>
+                        <span
+                            class="bg-gray-100 text-gray-500 text-xs font-semibold px-2 py-0.5 rounded-full"
+                            >10</span
+                        >
                     </div>
-                    <div>
-                        <p class="text-sm font-medium text-gray-800 leading-tight mb-1">{{ task.title }}</p>
-                        <span class="text-xs text-gray-500 font-medium">{{ task.duration }}</span>
+                    <button class="text-gray-400 hover:text-gray-600">
+                        <UIcon name="i-heroicons-plus" class="w-4 h-4" />
+                    </button>
+                </div>
+
+                <div class="flex-1 overflow-y-auto custom-scrollbar pr-2 space-y-3 pb-4">
+                    <!-- Tasks -->
+                    <div
+                        v-for="(task, index) in onboardingTasks"
+                        :key="index"
+                        :class="[
+                            'p-3 rounded-lg border-l-4 shadow-sm cursor-pointer hover:shadow-md transition-shadow',
+                            task.colorClass,
+                            task.bgClass
+                        ]"
+                    >
+                        <div class="flex items-start">
+                            <div :class="['p-1.5 rounded mr-3', task.iconBgClass]">
+                                <UIcon
+                                    :name="task.icon"
+                                    :class="['w-4 h-4', task.iconColorClass]"
+                                />
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-800 leading-tight mb-1">
+                                    {{ task.title }}
+                                </p>
+                                <span class="text-xs text-gray-500 font-medium">{{
+                                    task.duration
+                                }}</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
+
+            <!-- Column: Scheduled -->
+            <div class="w-80 flex flex-col h-full border-l border-dashed border-gray-200 pl-6">
+                <div class="flex items-center space-x-2 mb-4">
+                    <UIcon name="i-heroicons-calendar" class="w-4 h-4 text-blue-500" />
+                    <h3 class="font-semibold text-gray-700">Scheduled</h3>
+                    <span
+                        class="bg-gray-100 text-gray-500 text-xs font-semibold px-2 py-0.5 rounded-full"
+                        >0</span
+                    >
+                </div>
+                <div class="flex-1 bg-gray-50/50 rounded-lg"></div>
+            </div>
+
+            <!-- Column: In Progress -->
+            <div class="w-80 flex flex-col h-full border-l border-dashed border-gray-200 pl-6">
+                <div class="flex items-center space-x-2 mb-4">
+                    <UIcon name="i-heroicons-paper-airplane" class="w-4 h-4 text-purple-500" />
+                    <h3 class="font-semibold text-gray-700">In Progress</h3>
+                    <span
+                        class="bg-gray-100 text-gray-500 text-xs font-semibold px-2 py-0.5 rounded-full"
+                        >0</span
+                    >
+                </div>
+                <div class="flex-1 bg-gray-50/50 rounded-lg"></div>
+            </div>
+
+            <!-- Column: Completed -->
+            <div class="w-80 flex flex-col h-full border-l border-dashed border-gray-200 pl-6">
+                <div class="flex items-center space-x-2 mb-4">
+                    <UIcon name="i-heroicons-check-circle" class="w-4 h-4 text-green-500" />
+                    <h3 class="font-semibold text-gray-700">Completed</h3>
+                    <span
+                        class="bg-gray-100 text-gray-500 text-xs font-semibold px-2 py-0.5 rounded-full"
+                        >0</span
+                    >
+                </div>
+                <div
+                    class="flex-1 flex items-center justify-center bg-gray-50/50 rounded-lg text-sm text-gray-400"
+                >
+                    No completed tasks yet
+                </div>
+            </div>
         </div>
-      </div>
-
-       <!-- Column: Scheduled -->
-       <div class="w-80 flex flex-col h-full border-l border-dashed border-gray-200 pl-6">
-            <div class="flex items-center space-x-2 mb-4">
-                 <UIcon name="i-heroicons-calendar" class="w-4 h-4 text-blue-500" />
-                 <h3 class="font-semibold text-gray-700">Scheduled</h3>
-                 <span class="bg-gray-100 text-gray-500 text-xs font-semibold px-2 py-0.5 rounded-full">0</span>
-            </div>
-            <div class="flex-1 bg-gray-50/50 rounded-lg"></div>
-       </div>
-
-        <!-- Column: In Progress -->
-       <div class="w-80 flex flex-col h-full border-l border-dashed border-gray-200 pl-6">
-            <div class="flex items-center space-x-2 mb-4">
-                 <UIcon name="i-heroicons-paper-airplane" class="w-4 h-4 text-purple-500" />
-                 <h3 class="font-semibold text-gray-700">In Progress</h3>
-                 <span class="bg-gray-100 text-gray-500 text-xs font-semibold px-2 py-0.5 rounded-full">0</span>
-            </div>
-            <div class="flex-1 bg-gray-50/50 rounded-lg"></div>
-       </div>
-
-       <!-- Column: Completed -->
-       <div class="w-80 flex flex-col h-full border-l border-dashed border-gray-200 pl-6">
-            <div class="flex items-center space-x-2 mb-4">
-                 <UIcon name="i-heroicons-check-circle" class="w-4 h-4 text-green-500" />
-                 <h3 class="font-semibold text-gray-700">Completed</h3>
-                 <span class="bg-gray-100 text-gray-500 text-xs font-semibold px-2 py-0.5 rounded-full">0</span>
-            </div>
-             <div class="flex-1 flex items-center justify-center bg-gray-50/50 rounded-lg text-sm text-gray-400">
-                No completed tasks yet
-            </div>
-       </div>
-
     </div>
-  </div>
 </template>
 
 <script setup lang="ts">
@@ -114,7 +141,7 @@ const onboardingTasks = [
         iconBgClass: 'bg-purple-100',
         iconColorClass: 'text-purple-600'
     },
-     {
+    {
         title: 'Upload your profile picture',
         duration: '',
         icon: 'i-heroicons-user-circle',
@@ -132,7 +159,7 @@ const onboardingTasks = [
         iconBgClass: 'bg-blue-100',
         iconColorClass: 'text-blue-600'
     },
-     {
+    {
         title: 'Invite team members',
         duration: '',
         icon: 'i-heroicons-user-plus',
@@ -141,7 +168,7 @@ const onboardingTasks = [
         iconBgClass: 'bg-rose-100',
         iconColorClass: 'text-rose-600'
     },
-     {
+    {
         title: 'Assign tasks to your teammates',
         duration: '',
         icon: 'i-heroicons-check',
@@ -150,21 +177,21 @@ const onboardingTasks = [
         iconBgClass: 'bg-cyan-100',
         iconColorClass: 'text-cyan-600'
     }
-]
+];
 </script>
 
 <style scoped>
 .custom-scrollbar::-webkit-scrollbar {
-  width: 4px;
+    width: 4px;
 }
 .custom-scrollbar::-webkit-scrollbar-track {
-  background: transparent;
+    background: transparent;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 4px;
+    background: #cbd5e1;
+    border-radius: 4px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+    background: #94a3b8;
 }
 </style>

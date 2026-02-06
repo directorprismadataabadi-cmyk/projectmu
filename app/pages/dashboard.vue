@@ -1,14 +1,16 @@
 <template>
-  <div class="flex flex-col h-full bg-white">
-      <DashboardHeader />
-      
-      <div class="flex-1 flex overflow-hidden">
-          <ToolsSidebar />
-          <KanbanBoard />
-      </div>
-  </div>
+    <div>
+        <div class="flex flex-col h-full bg-white">
+            <DashboardHeader />
 
-  <OnboardingDemoModal v-model="showDemoModal" />
+            <div class="flex-1 flex overflow-hidden">
+                <ToolsSidebar />
+                <KanbanBoard />
+            </div>
+        </div>
+
+        <OnboardingDemoModal v-model="showDemoModal" />
+    </div>
 </template>
 
 <script setup lang="ts">
@@ -19,10 +21,9 @@ import KanbanBoard from '~/components/dashboard/KanbanBoard.vue';
 import OnboardingDemoModal from '~/components/onboarding/DemoModal.vue';
 
 definePageMeta({
-  title: 'Dashboard'
+    title: 'Dashboard'
 });
 
-const config = useRuntimeConfig();
 const route = useRoute();
 const showDemoModal = ref(false);
 
